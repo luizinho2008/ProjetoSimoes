@@ -16,6 +16,10 @@
 				"selected_items":
 				[
 					[
+						"velo",
+						"velocidadePF"
+					],
+					[
 						"digL",
 						"digLetra_Loop"
 					],
@@ -31,7 +35,7 @@
 					"file": "/Z/home/luizhenrique2008/Área de trabalho/ProjetoSimoes/Simulador/PoliciaFederal.asm",
 					"settings":
 					{
-						"buffer_size": 34481,
+						"buffer_size": 34630,
 						"line_ending": "Unix"
 					}
 				}
@@ -95,7 +99,7 @@
 			],
 			"find":
 			{
-				"height": 25.0
+				"height": 34.0
 			},
 			"find_in_files":
 			{
@@ -109,6 +113,8 @@
 				"case_sensitive": false,
 				"find_history":
 				[
+					"verificapolicia",
+					"verificacoleta",
 					"r*",
 					"r3",
 					"r2",
@@ -139,15 +145,15 @@
 							"semi_transient": false,
 							"settings":
 							{
-								"buffer_size": 34481,
+								"buffer_size": 34630,
 								"regions":
 								{
 								},
 								"selection":
 								[
 									[
-										524,
-										524
+										388,
+										388
 									]
 								],
 								"settings":
@@ -205,7 +211,7 @@
 			{
 				"height": 0.0
 			},
-			"position": "0,0,3,-1,-1,1,36,767,1,36,1365",
+			"position": "0,2,3,-32000,-32000,1,36,767,1,36,1365",
 			"project": "",
 			"replace":
 			{
