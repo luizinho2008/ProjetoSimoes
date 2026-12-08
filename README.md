@@ -15,7 +15,6 @@ Este repositório reúne dois arquivos ligados à arquitetura **do Processador I
 - [Requisitos](#requisitos)
 - [Como executar](#como-executar)
 - [Formato do arquivo cpuram.mif](#formato-do-arquivo-cpuramMIF)
-- [Limitações conhecidas](#limitações-conhecidas)
 
 ## Como o jogo funciona
 
