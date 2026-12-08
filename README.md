@@ -4,6 +4,7 @@ Este repositório reúne dois arquivos ligados à arquitetura **do Processador I
 
 1. **`PoliciaFederal.asm`**: um jogo escrito em Assembly Ahmes. O jogador controla a letra `F` e foge de policiais `P` numa tela de texto de 40 colunas por 30 linhas, coletando moedas `$`.
 2. **`simple_simulator_template.c`**: um simulador em C que executa, ciclo a ciclo, programas Ahmes gravados no arquivo `cpuram.mif`.
+3. **`JogoPF.c`**: um simulador em C que executa, ciclo a ciclo, o jogo que foi feito em Assembly`.
 
 > Ajuste os nomes dos arquivos acima para os nomes reais no seu repositório.
 
@@ -84,6 +85,11 @@ Coloque `cpuram.mif` no mesmo diretório do executável, pois o simulador abre o
 
 ```bash
 ./simulador
+```
+Para o jogo, a mesma coisa:
+```bash
+gcc JogoPF.c -o jogo
+./jogo
 ```
 
 ## Formato do arquivo cpuram.mif
