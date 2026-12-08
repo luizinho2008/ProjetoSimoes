@@ -1,9 +1,9 @@
-# Fuga da PF + Simulador Ahmes
+# Fuga da PF + Simulador ICMC
 
-Este repositório reúne dois arquivos ligados à arquitetura **Ahmes**, um processador didático usado em disciplinas de Arquitetura de Computadores:
+Este repositório reúne dois arquivos ligados à arquitetura **do Processador ICMC/USP**, um processador didático usado em disciplinas de Arquitetura de Computadores:
 
-1. **`fuga_pf.asm`**: um jogo escrito em Assembly Ahmes. O jogador controla a letra `F` e foge de policiais `P` numa tela de texto de 40 colunas por 30 linhas, coletando moedas `$`.
-2. **`simulator.c`**: um simulador em C que executa, ciclo a ciclo, programas Ahmes gravados no arquivo `cpuram.mif`.
+1. **`PoliciaFederal.asm`**: um jogo escrito em Assembly Ahmes. O jogador controla a letra `F` e foge de policiais `P` numa tela de texto de 40 colunas por 30 linhas, coletando moedas `$`.
+2. **`simple_simulator_template.c`**: um simulador em C que executa, ciclo a ciclo, programas Ahmes gravados no arquivo `cpuram.mif`.
 
 > Ajuste os nomes dos arquivos acima para os nomes reais no seu repositório.
 
@@ -45,7 +45,7 @@ Como o terminal volta ao modo normal após a leitura não bloqueante, é preciso
 
 ## Como o simulador funciona
 
-O `simulator.c` modela a CPU Ahmes como uma máquina de estados com os estados `RESET`, `FETCH`, `DECODE`, `EXECUTE`, `EXECUTE2` e `HALTED`. A cada iteração do laço principal ele:
+O `simple_simulator_template.c` modela a CPU Ahmes como uma máquina de estados com os estados `RESET`, `FETCH`, `DECODE`, `EXECUTE`, `EXECUTE2` e `HALTED`. A cada iteração do laço principal ele:
 
 1. Aplica as cargas de registradores (`LoadIR`, `LoadPC`, `LoadSP` etc.).
 2. Decodifica os campos `rx`, `ry` e `rz` do IR.
@@ -63,18 +63,18 @@ Componentes principais:
 
 - Um compilador C com suporte a C99 (por exemplo, `gcc`).
 - Sistema Unix-like (Linux ou macOS). A função `kbhit()` usa `termios`, `fcntl` e `unistd.h`, que não existem no Windows nativo. No Windows, use WSL.
-- Para gerar o `cpuram.mif` a partir de `fuga_pf.asm`, é necessário o **montador Ahmes** da sua disciplina. Ele não faz parte deste repositório.
+- Para gerar o `cpuram.mif` a partir de `PoliciaFederal.asm`, é necessário o **montador Ahmes** da sua disciplina. Ele não faz parte deste repositório.
 
 ## Como executar
 
 ### 1. Montar o programa
 
-Use o montador Ahmes para converter `fuga_pf.asm` em `cpuram.mif`.
+Use o montador Ahmes para converter `PoliciaFederal.asm` em `cpuram.mif`.
 
 ### 2. Compilar o simulador
 
 ```bash
-gcc simulator.c -O3 -march=native -o simulador -Wall -lm
+gcc simple_simulator_template.c -O3 -march=native -o simulador -Wall -lm
 ```
 
 A opção `-lm` é necessária porque o código usa `pow` da biblioteca `math.h`.
