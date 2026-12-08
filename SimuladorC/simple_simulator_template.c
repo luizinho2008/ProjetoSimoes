@@ -194,9 +194,10 @@ int main()
 	int TECLADO;
 	ResultadoUla resultadoUla;
 
+inicio:
+	// Recarrega a imagem original da memoria a cada reinicializacao.
 	le_arquivo();
 
-inicio:
 	printf("PROCESSADOR ICMC  - Menu:\n");
 	printf("                          'r' goto inicio...\n");
 	printf("                          'q' goto fim...\n\n");
@@ -758,6 +759,11 @@ fim:
 void le_arquivo(void){
 	FILE *stream;   // Declara ponteiro para o arquivo
 	int i, j;
+
+	// Limpa a memoria antes de carregar novamente o cpuram.mif.
+	for (i = 0; i < TAMANHO_MEMORIA; i++) {
+		MEMORY[i] = 0;
+	}
 	int processando = 0; // Flag para varreo o arquivo CPURAM.mif e tirar o cabecalho
 
 	if ( (stream = fopen("cpuram.mif","r")) == NULL)  // Abre o arquivo para leitura
