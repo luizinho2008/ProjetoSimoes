@@ -1,5 +1,5 @@
 // Compilar no Linux/macOS:
-// gcc fuga_da_pf_asm_macros.c -O2 -o fuga_da_pf_asm_macros -Wall
+// gcc JogoPF.c -O2 -o JogoPF -Wall
 
 #include <fcntl.h>
 #include <stdint.h>
@@ -34,12 +34,15 @@ static int videoMem[TAM_TELA] = {0};
 static int telaSuja = 1;
 static int halted = 0;
 static int sairJogo = 0;
+static int reiniciarJogo = 0;
 
-// Strings constantes (espelhando titulo, capturado, labelMoedas, labelVorcaro)
+// Strings constantes
 static const char STR_TITULO[]        = "Ajude Flavio Bolsonaro a fugir da PF";
 static const char STR_CAPTURADO[]     = "VOCE FOI CAPTURADO!";
 static const char STR_LABEL_MOEDAS[]  = "MOEDAS:";
 static const char STR_LABEL_VORCARO[] = "BENCA VORCARO PAI TE AMA";
+static const char STR_PERGUNTA[]      = "VOCE DESEJA JOGAR NOVAMENTE? (S/N)";
+static const char STR_AGRADECIMENTO[] = "OBRIGADO POR JOGAR! LULA 13";
 
 // Enderecos simbolicos na memoria simulada
 enum {
@@ -68,7 +71,9 @@ enum {
     ADDR_STR_TITULO        = 1000,
     ADDR_STR_CAPTURADO     = 1100,
     ADDR_STR_LABEL_MOEDAS  = 1200,
-    ADDR_STR_LABEL_VORCARO = 1300
+    ADDR_STR_LABEL_VORCARO = 1300,
+    ADDR_STR_PERGUNTA      = 1400,
+    ADDR_STR_AGRADECIMENTO = 1500
 };
 
 // --- Camada de terminal, teclado e video ---
@@ -1379,14 +1384,57 @@ FimVerificaCaptura:
 }
 
 static void GameOver(void) {
-    LOADN(0, 500);
+    LimpaTela();
+
+    LOADN(0, 410);
     LOADN(1, ADDR_STR_CAPTURADO);
     LOADN(2, 2304);
-
     ImprimeStr();
+
+    LOADN(0, 602);
+    LOADN(1, ADDR_STR_PERGUNTA);
+    LOADN(2, 2816);
+    ImprimeStr();
+
     telaSuja = 1;
     renderiza_ecra();
 
+AguardaTecla:
+    INCHAR(5);
+
+    LOADN(3, 's');
+    CMP(3, 5);
+    if (flag_eq) goto Reiniciar;
+
+    LOADN(3, 'S');
+    CMP(3, 5);
+    if (flag_eq) goto Reiniciar;
+
+    LOADN(3, 'n');
+    CMP(3, 5);
+    if (flag_eq) goto FimDeJogo;
+
+    LOADN(3, 'N');
+    CMP(3, 5);
+    if (flag_eq) goto FimDeJogo;
+
+    usleep(10000);
+    goto AguardaTecla;
+
+Reiniciar:
+    reiniciarJogo = 1;
+    return;
+
+FimDeJogo:
+    LimpaTela();
+    LOADN(0, 566);
+    LOADN(1, ADDR_STR_AGRADECIMENTO);
+    LOADN(2, 2560);
+    ImprimeStr();
+
+    telaSuja = 1;
+    renderiza_ecra();
+    sleep(2);
     HALT();
 }
 
@@ -1398,8 +1446,13 @@ int main(void) {
     carrega_string_mem(ADDR_STR_CAPTURADO, STR_CAPTURADO);
     carrega_string_mem(ADDR_STR_LABEL_MOEDAS, STR_LABEL_MOEDAS);
     carrega_string_mem(ADDR_STR_LABEL_VORCARO, STR_LABEL_VORCARO);
+    carrega_string_mem(ADDR_STR_PERGUNTA, STR_PERGUNTA);
+    carrega_string_mem(ADDR_STR_AGRADECIMENTO, STR_AGRADECIMENTO);
 
 main_entry:
+    sp = PILHA_MAX;
+    reiniciarJogo = 0;
+
     LimpaTela();
     Moldura();
     DesenhaTitulo();
@@ -1463,6 +1516,7 @@ Jogo:
     ControlaDinheiro();
 
     VerificaCapturaGeral();
+    if (reiniciarJogo) goto main_entry;
     if (halted) goto fim_programa;
 
     LOAD(0, ADDR_CONTADOR_LENTO_F);
@@ -1480,6 +1534,7 @@ Jogo:
     if (sairJogo) goto fim_programa;
 
     VerificaCapturaGeral();
+    if (reiniciarJogo) goto main_entry;
     if (halted) goto fim_programa;
 
 VerificaPolicia:
@@ -1496,6 +1551,7 @@ VerificaPolicia:
 
     MovimentoPF();
     VerificaCapturaGeral();
+    if (reiniciarJogo) goto main_entry;
     if (halted) goto fim_programa;
     AtualizaPolicia();
 

@@ -42,8 +42,10 @@ moedaUnidade: var #1   ; Dígito da unidade do placar de moedas (0 a 9)
 
 titulo: string "Ajude Flavio Bolsonaro a fugir da PF"    ; Texto do título do jogo
 capturado: string "VOCE FOI CAPTURADO!"                    ; Mensagem exibida no Game Over
+pergunta: string "VOCE DESEJA JOGAR NOVAMENTE? (S/N)"       ; Verifica se quer jogar de novo
 labelMoedas: string "MOEDAS:"                              ; Rótulo fixo do placar
 labelVorcaro: string "BENCA VORCARO PAI TE AMA"             ; Texto decorativo inferior
+msgSaida: string "OBRIGADO POR JOGAR! LULA 13" ; Agradecimento
 
 ; ==========================================
 ; PROGRAMA PRINCIPAL
@@ -1349,7 +1351,7 @@ DesenhaContadorMoedas:
     push r1
     push r2
 
-    ; Imprime o texto "MOEDAS:" em azul escuro (256) na posição 1162
+    ; Imprime o texto "MOEDAS:" em rosa (256) na posição 1162
     loadn r0, #1162
     loadn r1, #labelMoedas
     loadn r2, #256
@@ -1389,15 +1391,51 @@ DesenhaContadorMoedas:
 ; ==========================================
 
 GameOver:
+    call LimpaTela
 
-    loadn r0, #500                ; Posição centralizada aproximada na tela
+    loadn r0, #410                ; Posição centralizada aproximada na tela
     loadn r1, #capturado          ; String de captura ("VOCE FOI CAPTURADO!")
     loadn r2, #2304               ; Cor de destaque para o texto
 
     call ImprimeStr               ; Imprime a mensagem de Game Over
+    
+    loadn r0, #602                ; Posição centralizada aproximada na tela
+    loadn r1, #pergunta         ; String de captura ("VOCE DESEJA JOGAR NOVAMENTE? (S/N)")
+    loadn r2, #2816               ; Cor de destaque para o texto
+    
+    call ImprimeStr               ; Imprime a pergunta se quer jogar de novo
+    
+AguardaTecla:
+    inchar r5
+    
+    loadn r3, #'s'
+    cmp r3, r5
+    jeq main
+    
+    loadn r3, #'n'
+    cmp r3, r5
+    jeq FimDeJogo
+    
+    loadn r3, #'S'
+    cmp r3, r5
+    jeq main
+    
+    loadn r3, #'N'
+    cmp r3, r5
+    jeq FimDeJogo
 
-    halt                          ; Para a execução do processador (fim de jogo)
-
+    jmp AguardaTecla
+    
+FimDeJogo:
+    call LimpaTela
+    
+    loadn r0, #566
+    loadn r1, #msgSaida 
+    loadn r2, #256
+    
+    call ImprimeStr
+    halt
+    
 ; ==========================================
 ; SUB-ROTINA: IMPRIME STRING NA TELA
 ; Entrada: r0 = posição inicial, r1 = endereço da string, r2 = cor/atributo

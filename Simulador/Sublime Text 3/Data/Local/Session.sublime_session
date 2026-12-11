@@ -16,6 +16,10 @@
 				"selected_items":
 				[
 					[
+						"limp",
+						"LimpaTela"
+					],
+					[
 						"velo",
 						"velocidadePF"
 					],
@@ -35,7 +39,7 @@
 					"file": "/Z/home/luizhenrique2008/Área de trabalho/ProjetoSimoes/Simulador/PoliciaFederal.asm",
 					"settings":
 					{
-						"buffer_size": 34624,
+						"buffer_size": 35435,
 						"line_ending": "Unix"
 					}
 				}
@@ -99,7 +103,7 @@
 			],
 			"find":
 			{
-				"height": 34.0
+				"height": 25.0
 			},
 			"find_in_files":
 			{
@@ -113,6 +117,10 @@
 				"case_sensitive": false,
 				"find_history":
 				[
+					"ImprimeFim",
+					"imprimefim",
+					"imprimeStr",
+					"?\")",
 					"500",
 					"400",
 					"titulo",
@@ -154,15 +162,15 @@
 							"semi_transient": false,
 							"settings":
 							{
-								"buffer_size": 34624,
+								"buffer_size": 35435,
 								"regions":
 								{
 								},
 								"selection":
 								[
 									[
-										34483,
-										34483
+										34384,
+										34384
 									]
 								],
 								"settings":
@@ -172,7 +180,7 @@
 									"translate_tabs_to_spaces": true
 								},
 								"translation.x": 0.0,
-								"translation.y": 24140.0,
+								"translation.y": 24072.0,
 								"zoom_level": 1.0
 							},
 							"stack_index": 0,
@@ -220,7 +228,7 @@
 			{
 				"height": 0.0
 			},
-			"position": "0,2,3,-32000,-32000,1,36,767,1,36,1365",
+			"position": "0,0,3,-1,-1,1,36,767,1,36,1365",
 			"project": "",
 			"replace":
 			{
