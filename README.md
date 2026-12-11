@@ -1,5 +1,5 @@
 # Fuga da PF + Simulador ICMC
-# Link do Vídeo: https://youtu.be/MMUcQSdHD6Q
+# Link do Vídeo: https://www.youtube.com/watch?v=KfhKFMIXLto
 
 Este repositório reúne dois arquivos ligados à arquitetura **do Processador ICMC/USP**, um processador didático usado em disciplinas de Arquitetura de Computadores:
 
