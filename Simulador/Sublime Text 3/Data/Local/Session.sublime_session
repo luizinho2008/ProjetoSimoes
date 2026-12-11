@@ -35,7 +35,7 @@
 					"file": "/Z/home/luizhenrique2008/Área de trabalho/ProjetoSimoes/Simulador/PoliciaFederal.asm",
 					"settings":
 					{
-						"buffer_size": 34630,
+						"buffer_size": 34624,
 						"line_ending": "Unix"
 					}
 				}
@@ -113,6 +113,15 @@
 				"case_sensitive": false,
 				"find_history":
 				[
+					"500",
+					"400",
+					"titulo",
+					"atualizapolicia",
+					"movimentopf",
+					"VerificaCapturaGeral",
+					"ControlaDinheiro",
+					"desenhacontadormoedas",
+					"desenhainicial",
 					"verificapolicia",
 					"verificacoleta",
 					"r*",
@@ -145,15 +154,15 @@
 							"semi_transient": false,
 							"settings":
 							{
-								"buffer_size": 34630,
+								"buffer_size": 34624,
 								"regions":
 								{
 								},
 								"selection":
 								[
 									[
-										388,
-										388
+										34483,
+										34483
 									]
 								],
 								"settings":
@@ -163,7 +172,7 @@
 									"translate_tabs_to_spaces": true
 								},
 								"translation.x": 0.0,
-								"translation.y": 0.0,
+								"translation.y": 24140.0,
 								"zoom_level": 1.0
 							},
 							"stack_index": 0,

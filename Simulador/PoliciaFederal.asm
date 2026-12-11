@@ -93,8 +93,8 @@ main:
     store contadorPF, r0
     store contadorLentoPF, r0
 
-    ; Inicializa o atraso inicial da polícia (3000 ciclos = velocidade inicial mais lenta)
-    loadn r0, #3000
+    ; Inicializa o atraso inicial da polícia (800 ciclos = velocidade inicial mais lenta)
+    loadn r0, #800
     store velocidadePF, r0
 
     ; Inicializa as variáveis do sistema de dinheiro e placar zeradas
@@ -1167,14 +1167,14 @@ VerificaColeta:
 
     ; --- AUMENTA A VELOCIDADE DA POLÍCIA A CADA MOEDA COLETADA ---
     load r0, velocidadePF
-    loadn r1, #500                ; Reduz 500 unidades no atraso a cada moeda
+    loadn r1, #20                ; Reduz 20 unidades no atraso a cada moeda
     sub r0, r0, r1
 
-    ; Define um limite mínimo para a polícia não ficar rápida demais (limite #2000)
-    loadn r1, #2000
+    ; Define um limite mínimo para a polícia não ficar rápida demais (limite #20)
+    loadn r1, #20
     cmp r0, r1
-    jgr SalvaVelocidadePF         ; Se r0 > 2000, usa o valor calculado
-    loadn r0, #2000               ; Senão, trava no piso de 2000
+    jgr SalvaVelocidadePF         ; Se r0 > 20, usa o valor calculado
+    loadn r0, #20               ; Senão, trava no piso de 20
 
 SalvaVelocidadePF:
     store velocidadePF, r0
